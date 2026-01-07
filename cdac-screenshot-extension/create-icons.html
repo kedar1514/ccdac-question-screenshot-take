@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Icons</title>
+</head>
+<body>
+  <h2>Click the button below to generate icon files</h2>
+  <button onclick="createIcons()">Create Icons</button>
+  <p id="status"></p>
+
+  <script>
+    function createIcons() {
+      const sizes = [16, 48, 128];
+      const status = document.getElementById('status');
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#5f71d0';
+        ctx.fillRect(0, 0, size, size);
+
+        // Draw a simple camera/screenshot icon
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = size / 32;
+
+        // Camera body
+        const padding = size * 0.2;
+        ctx.beginPath();
+        ctx.roundRect(padding, padding * 1.3, size - padding * 2, size - padding * 2.6, size / 10);
+        ctx.fill();
+
+        // Lens
+        ctx.fillStyle = '#5f71d0';
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flash
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(size * 0.6, size * 0.3, size * 0.15, size * 0.08);
+
+        // Download
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      status.textContent = 'Icons downloaded! Place them in the extension folder.';
+    }
+  </script>
+</body>
+</html>

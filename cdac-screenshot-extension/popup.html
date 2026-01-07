@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+    .info {
+      font-size: 11px;
+      color: #666;
+      background: #f0f0f0;
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      font-size: 13px;
+      display: none;
+    }
+    .status.info {
+      background: #e3f2fd;
+      color: #1976d2;
+      display: block;
+    }
+    .status.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    #startBtn {
+      background: #5f71d0;
+      color: white;
+    }
+    #startBtn:hover {
+      background: #4a5ab8;
+    }
+    #startBtn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .progress {
+      width: 100%;
+      height: 20px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #5f71d0;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .count {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>CDAC Screenshot Tool</h2>
+  <div class="info">
+    Filename: <code>question_1_20250106_143025.png</code><br>
+    Click "Save" for each screenshot
+  </div>
+  <div id="status" class="status">Ready to capture screenshots</div>
+  <div id="progress" class="progress">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+  <div id="count" class="count">0 / 0</div>
+  <button id="startBtn">Start Capturing</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
